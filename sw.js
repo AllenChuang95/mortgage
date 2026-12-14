@@ -1,5 +1,5 @@
 /* 房貸試算：離線快取 */
-const CACHE = 'mortgage-v1';
+const CACHE = 'mortgage-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
