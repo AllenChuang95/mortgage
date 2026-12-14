@@ -385,6 +385,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
     </div>
     <p class="prev">預覽：每月應繳 <b class="num">47,778</b> 元，總利息 458 萬</p>
     <button type="button" class="done" id="setDone">完成</button>
+    <p class="note" style="margin:10px 0 0;text-align:center">版本 2026/12/15・首購 2.6%／二屋 3% 預設</p>
   </div>
 </div>
 <nav class="nav" aria-label="分頁">
@@ -656,7 +657,11 @@ if(!standalone){$('instBox').hidden=false;if(isIOS)$('instIos').hidden=false;els
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('instBtn').hidden=false;$('instAnd').hidden=true});
 $('instBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;$('instBtn').hidden=true});
 window.addEventListener('appinstalled',()=>{$('instBox').hidden=true});
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded){reloaded=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{});
+}
 applyView();
 update();go(TAB);
 }
